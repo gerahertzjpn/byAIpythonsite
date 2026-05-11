@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>理解度チェック - Python学習支援サイト</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+
+        <div class="quiz-header">
+            <h1>🧠 理解度チェック</h1>
+            <p class="progress-text">全{{ questions|length }}問に答えて、あなたのレベルを確認しましょう。</p>
+        </div>
+
+        <form action="{{ url_for('result') }}" method="POST">
+
+            {% for q in questions %}
+            <div class="question-block">
+                <div class="question-number">問題 {{ loop.index }} / {{ questions|length }}</div>
+                <div class="question-text">{{ q.text }}</div>
+                <ul class="options">
+                    {% for option in q.options %}
+                    <li>
+                        <label>
+                            <input type="radio" name="{{ q.id }}" value="{{ option }}" required>
+                            {{ option }}
+                        </label>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endfor %}
+
+            <div class="quiz-submit">
+                <button type="submit" class="btn btn-primary">結果を見る →</button>
+            </div>
+
+        </form>
+
+        <div style="text-align:center; margin-top:20px;">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary" style="font-size:0.9rem; padding:10px 20px;">← トップへ戻る</a>
+        </div>
+
+    </div>
+</body>
+</html>

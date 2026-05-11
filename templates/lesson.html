@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>レッスン({{ level }}) - Python学習支援サイト</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+
+        <!-- ===== 初級レッスン ===== -->
+        {% if level == '初級' %}
+
+        <div style="margin-bottom:24px;">
+            <span class="lesson-badge level-beginner">🌱 初級レッスン</span>
+            <h1>変数と if 文の基本</h1>
+            <p>Pythonの一番大切な基礎を一緒に学びましょう。まずは「変数」と「条件分岐」から始めます。</p>
+        </div>
+
+        <div class="lesson-section">
+            <h2>📦 変数とは？</h2>
+            <p>
+                変数とは、値を入れておく「箱」のようなものです。
+                <code style="background:#e2e8f0;padding:2px 6px;border-radius:4px;">変数名 = 値</code>
+                と書くだけで作れます。
+            </p>
+            <pre><code><span class="cm"># 変数に値を代入する</span>
+name = <span class="str">"太郎"</span>
+age  = <span class="num">15</span>
+pi   = <span class="num">3.14</span>
+
+<span class="cm"># 変数の中身を表示する</span>
+<span class="fn">print</span>(name)   <span class="cm"># → 太郎</span>
+<span class="fn">print</span>(age)    <span class="cm"># → 15</span>
+<span class="fn">print</span>(pi)     <span class="cm"># → 3.14</span></code></pre>
+            <p>変数名には英字・数字・アンダースコア（_）が使えます。数字から始めることはできません。</p>
+        </div>
+
+        <div class="lesson-section">
+            <h2>🔀 if 文とは？</h2>
+            <p>
+                if 文は「もし〇〇なら△△する」という条件分岐です。
+                条件が True のときだけ、インデントされたブロックが実行されます。
+            </p>
+            <pre><code>score = <span class="num">75</span>
+
+<span class="kw">if</span> score >= <span class="num">80</span>:
+    <span class="fn">print</span>(<span class="str">"合格！よくできました"</span>)
+<span class="kw">elif</span> score >= <span class="num">60</span>:
+    <span class="fn">print</span>(<span class="str">"もう少しで合格です"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"もっと頑張りましょう"</span>)
+
+<span class="cm"># score = 75 なので → "もう少しで合格です" と表示される</span></code></pre>
+        </div>
+
+        <!-- 初級：練習問題 -->
+        <div class="practice-card">
+            <h2>✏️ 練習問題</h2>
+            <p>
+                次のコードの <code style="background:rgba(0,0,0,0.08);padding:2px 6px;border-radius:4px;">___</code> を埋めて、
+                x が 10 より大きければ「大きい」、そうでなければ「小さい」と表示されるようにしましょう。
+            </p>
+            <pre><code>x = ___
+
+<span class="kw">if</span> x ___ <span class="num">10</span>:
+    <span class="fn">print</span>(<span class="str">"大きい"</span>)
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"小さい"</span>)</code></pre>
+            <p style="margin-bottom:8px;"><strong>解答例：</strong></p>
+            <pre><code>x = <span class="num">15</span>
+
+<span class="kw">if</span> x > <span class="num">10</span>:
+    <span class="fn">print</span>(<span class="str">"大きい"</span>)   <span class="cm"># → 大きい</span>
+<span class="kw">else</span>:
+    <span class="fn">print</span>(<span class="str">"小さい"</span>)</code></pre>
+            <p class="practice-hint">
+                💡 試しに x を 5 に変えてみましょう。今度は「小さい」と表示されるはずです。
+            </p>
+        </div>
+
+
+        <!-- ===== 中級レッスン ===== -->
+        {% elif level == '中級' %}
+
+        <div style="margin-bottom:24px;">
+            <span class="lesson-badge level-intermediate">📘 中級レッスン</span>
+            <h1>for ループ・リスト・関数</h1>
+            <p>基本はOK！次はループ・リスト・関数をしっかりマスターしましょう。</p>
+        </div>
+
+        <div class="lesson-section">
+            <h2>🔁 for ループ</h2>
+            <p>
+                for ループは、同じ処理を繰り返したいときに使います。
+                <code style="background:#e2e8f0;padding:2px 6px;border-radius:4px;">range(n)</code>
+                で 0 から n-1 まで繰り返せます。
+            </p>
+            <pre><code><span class="cm"># 0 から 4 まで合計を計算する</span>
+total = <span class="num">0</span>
+
+<span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>):
+    total = total + i
+
+<span class="fn">print</span>(total)  <span class="cm"># → 10</span></code></pre>
+        </div>
+
+        <div class="lesson-section">
+            <h2>📋 リスト</h2>
+            <p>
+                リストは複数の値をまとめて管理できるデータ型です。
+                インデックスは 0 から始まります。
+            </p>
+            <pre><code>fruits = [<span class="str">"apple"</span>, <span class="str">"banana"</span>, <span class="str">"cherry"</span>]
+
+<span class="fn">print</span>(fruits[<span class="num">0</span>])   <span class="cm"># → apple</span>
+<span class="fn">print</span>(fruits[<span class="num">1</span>])   <span class="cm"># → banana</span>
+<span class="fn">print</span>(<span class="fn">len</span>(fruits)) <span class="cm"># → 3（要素の数）</span>
+
+<span class="cm"># リストの全要素をループで表示する</span>
+<span class="kw">for</span> fruit <span class="kw">in</span> fruits:
+    <span class="fn">print</span>(fruit)</code></pre>
+        </div>
+
+        <div class="lesson-section">
+            <h2>⚙️ 関数</h2>
+            <p>
+                関数は処理をまとめて名前をつけたものです。
+                <code style="background:#e2e8f0;padding:2px 6px;border-radius:4px;">def 関数名(引数):</code>
+                で定義し、何度でも呼び出せます。
+            </p>
+            <pre><code><span class="kw">def</span> <span class="fn">greet</span>(name):
+    <span class="fn">print</span>(<span class="str">"こんにちは、"</span> + name + <span class="str">"さん！"</span>)
+
+<span class="fn">greet</span>(<span class="str">"太郎"</span>)   <span class="cm"># → こんにちは、太郎さん！</span>
+<span class="fn">greet</span>(<span class="str">"花子"</span>)   <span class="cm"># → こんにちは、花子さん！</span></code></pre>
+        </div>
+
+        <!-- 中級：練習問題 -->
+        <div class="practice-card">
+            <h2>✏️ 練習問題</h2>
+            <p>
+                リスト <code style="background:rgba(0,0,0,0.08);padding:2px 6px;border-radius:4px;">[1, 2, 3, 4, 5]</code> の
+                全要素の合計をforループで計算して表示しましょう。
+            </p>
+            <pre><code>numbers = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>]
+total = <span class="num">0</span>
+
+<span class="cm"># ここにforループを書いて total に足していく</span>
+
+<span class="fn">print</span>(total)</code></pre>
+            <p style="margin-bottom:8px;"><strong>解答例：</strong></p>
+            <pre><code>numbers = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>]
+total = <span class="num">0</span>
+
+<span class="kw">for</span> n <span class="kw">in</span> numbers:
+    total = total + n
+
+<span class="fn">print</span>(total)   <span class="cm"># → 15</span></code></pre>
+            <p class="practice-hint">
+                💡 リストを <code style="background:rgba(0,0,0,0.08);padding:2px 4px;border-radius:3px;">[10, 20, 30]</code> に変えて、結果が 60 になるか確かめてみましょう。
+            </p>
+        </div>
+
+
+        <!-- ===== 上級レッスン ===== -->
+        {% else %}
+
+        <div style="margin-bottom:24px;">
+            <span class="lesson-badge level-advanced">🏆 上級レッスン</span>
+            <h1>実践：関数を自分で作ろう</h1>
+            <p>基礎は完璧！実際に小さなプログラムを書くことでさらに力をつけましょう。</p>
+        </div>
+
+        <div class="lesson-section">
+            <h2>🎯 成績を判定する関数</h2>
+            <p>
+                点数を受け取り、「優」「良」「可」「不可」を返す関数
+                <code style="background:#e2e8f0;padding:2px 6px;border-radius:4px;">grade(score)</code>
+                を見てみましょう。
+            </p>
+            <pre><code><span class="kw">def</span> <span class="fn">grade</span>(score):
+    <span class="kw">if</span> score >= <span class="num">90</span>:
+        <span class="kw">return</span> <span class="str">"優"</span>
+    <span class="kw">elif</span> score >= <span class="num">75</span>:
+        <span class="kw">return</span> <span class="str">"良"</span>
+    <span class="kw">elif</span> score >= <span class="num">60</span>:
+        <span class="kw">return</span> <span class="str">"可"</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="str">"不可"</span>
+
+scores = [<span class="num">95</span>, <span class="num">82</span>, <span class="num">67</span>, <span class="num">45</span>, <span class="num">78</span>]
+<span class="kw">for</span> s <span class="kw">in</span> scores:
+    <span class="fn">print</span>(<span class="fn">str</span>(s) + <span class="str">"点 →"</span>, <span class="fn">grade</span>(s))</code></pre>
+            <pre><code>95点 → 優
+82点 → 良
+67点 → 可
+45点 → 不可
+78点 → 良</code></pre>
+        </div>
+
+        <div class="lesson-section">
+            <h2>📖 辞書とリスト内包表記</h2>
+            <pre><code><span class="cm"># 辞書（dictionary）- キーと値のペア</span>
+student = {<span class="str">"name"</span>: <span class="str">"太郎"</span>, <span class="str">"score"</span>: <span class="num">92</span>}
+<span class="fn">print</span>(student[<span class="str">"name"</span>])   <span class="cm"># → 太郎</span>
+
+<span class="cm"># リスト内包表記 - 短くリストを作る書き方</span>
+squares = [x ** <span class="num">2</span> <span class="kw">for</span> x <span class="kw">in</span> <span class="fn">range</span>(<span class="num">5</span>)]
+<span class="fn">print</span>(squares)   <span class="cm"># → [0, 1, 4, 9, 16]</span></code></pre>
+        </div>
+
+        <!-- 上級：練習問題 -->
+        <div class="practice-card">
+            <h2>✏️ 練習問題</h2>
+            <p>
+                2つの数を受け取り、大きい方を返す関数
+                <code style="background:rgba(0,0,0,0.08);padding:2px 6px;border-radius:4px;">max_of_two(a, b)</code>
+                を自分で書いてみましょう。<code style="background:rgba(0,0,0,0.08);padding:2px 5px;border-radius:3px;">max()</code> は使わないこと！
+            </p>
+            <pre><code><span class="kw">def</span> <span class="fn">max_of_two</span>(a, b):
+    <span class="cm"># ここにコードを書いてみよう</span>
+    <span class="kw">pass</span>
+
+<span class="fn">print</span>(<span class="fn">max_of_two</span>(<span class="num">3</span>, <span class="num">7</span>))    <span class="cm"># → 7</span>
+<span class="fn">print</span>(<span class="fn">max_of_two</span>(<span class="num">10</span>, <span class="num">4</span>))   <span class="cm"># → 10</span></code></pre>
+            <p style="margin-bottom:8px;"><strong>解答例：</strong></p>
+            <pre><code><span class="kw">def</span> <span class="fn">max_of_two</span>(a, b):
+    <span class="kw">if</span> a > b:
+        <span class="kw">return</span> a
+    <span class="kw">else</span>:
+        <span class="kw">return</span> b
+
+<span class="fn">print</span>(<span class="fn">max_of_two</span>(<span class="num">3</span>, <span class="num">7</span>))    <span class="cm"># → 7</span>
+<span class="fn">print</span>(<span class="fn">max_of_two</span>(<span class="num">10</span>, <span class="num">4</span>))   <span class="cm"># → 10</span></code></pre>
+            <p class="practice-hint">
+                💡 さらに挑戦：3つの数を受け取り一番大きい値を返す <code style="background:rgba(0,0,0,0.08);padding:2px 4px;border-radius:3px;">max_of_three(a, b, c)</code> も作ってみましょう。
+            </p>
+        </div>
+
+        {% endif %}
+
+        <!-- ナビゲーション -->
+        <div class="nav-links" style="margin-top:28px;">
+            <a href="{{ url_for('quiz') }}" class="btn btn-outline">もう一度チェックする</a>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">← トップへ戻る</a>
+        </div>
+
+    </div>
+</body>
+</html>

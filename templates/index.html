@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python学習支援サイト</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+
+        <div class="hero">
+            <div class="hero-icon">🐍</div>
+            <h1>Python学習支援サイト</h1>
+            <p>
+                あなたの理解度に合わせて、最適なPythonの学習内容をご提案します。<br>
+                まずは簡単なチェッククイズに挑戦してみましょう！
+            </p>
+            <a href="{{ url_for('quiz') }}" class="btn btn-primary">理解度チェックを始める</a>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <div class="icon">📝</div>
+                <p>5問のクイズで<br>あなたのレベルを診断</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📊</div>
+                <p>初級・中級・上級の<br>3段階で評価</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon">📚</div>
+                <p>レベルに合った<br>学習内容を表示</p>
+            </div>
+        </div>
+
+        <p style="text-align:center; font-size:0.9rem; color:#a0aec0; margin:0;">
+            対象トピック：変数 / if文 / forループ / リスト / 関数
+        </p>
+
+    </div>
+</body>
+</html>

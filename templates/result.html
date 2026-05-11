@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>結果 - Python学習支援サイト</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+
+        <div class="result-header">
+            <h1>📋 診断結果</h1>
+            <p style="margin:0; color:#718096;">チェックお疲れさまでした！あなたの結果はこちらです。</p>
+        </div>
+
+        <!-- スコアカード -->
+        <div class="score-card">
+            <div class="score-main">
+                <span class="score-number">{{ score }}</span>
+                <span class="score-denom">/ {{ total }}問</span>
+            </div>
+            <p class="score-label">{{ total }}問中 {{ score }}問正解</p>
+
+            <!-- プログレスバー -->
+            <div class="progress-wrap">
+                <div class="progress-meta">
+                    <span>理解度</span>
+                    <span><strong>{{ percent }}%</strong></span>
+                </div>
+                <div class="progress-bar-track">
+                    <div class="progress-bar-fill" style="width: {{ percent }}%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- レベルバッジ -->
+        <div style="text-align:center; margin-bottom:20px;">
+            {% if level == '初級' %}
+                <div class="level-badge level-beginner">あなたのレベル：初級 🌱</div>
+            {% elif level == '中級' %}
+                <div class="level-badge level-intermediate">あなたのレベル：中級 📘</div>
+            {% else %}
+                <div class="level-badge level-advanced">あなたのレベル：上級 🏆</div>
+            {% endif %}
+        </div>
+
+        <!-- アドバイス -->
+        <div class="advice-box">
+            {% if level == '初級' %}
+                <p>
+                    💡 <strong>アドバイス：</strong>
+                    まずは変数への値の代入や、if文による条件分岐の基本をしっかり身につけましょう。
+                    コードを少しずつ書いて試すことが上達の近道です！
+                </p>
+            {% elif level == '中級' %}
+                <p>
+                    💡 <strong>アドバイス：</strong>
+                    基本は理解できています！次はforループ・リスト・関数をもう少し深く練習しましょう。
+                    繰り返し書くことで自然に身についてきます。
+                </p>
+            {% else %}
+                <p>
+                    💡 <strong>アドバイス：</strong>
+                    素晴らしい！基礎はしっかり理解できています。
+                    次のステップとして、実際に小さなプログラムを自分で書いてみましょう。実践が一番の勉強です！
+                </p>
+            {% endif %}
+        </div>
+
+        <!-- 答え合わせ -->
+        <div class="review-section">
+            <h2>🔍 答え合わせ</h2>
+
+            {% for item in review %}
+            <div class="review-item {{ 'correct' if item.is_correct else 'wrong' }}">
+
+                <div class="review-item-header">
+                    <span class="review-icon">{{ '✅' if item.is_correct else '❌' }}</span>
+                    <span class="review-question">{{ item.text }}</span>
+                </div>
+
+                <div class="review-answers">
+                    <div class="review-row {{ 'user-correct' if item.is_correct else 'user-wrong' }}">
+                        <span class="label">あなたの答え：</span>
+                        <span class="answer-val">{{ item.user_answer }}</span>
+                    </div>
+                    {% if not item.is_correct %}
+                    <div class="review-row correct-ans">
+                        <span class="label">正しい答え：</span>
+                        <span class="answer-val">{{ item.correct_answer }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="review-explanation">
+                    📖 {{ item.explanation }}
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- ナビゲーション -->
+        <div class="nav-links">
+            <a href="{{ url_for('lesson', level=level) }}" class="btn btn-success">
+                {{ level }}レベルのレッスンを見る →
+            </a>
+            <a href="{{ url_for('quiz') }}" class="btn btn-outline">もう一度チェックする</a>
+            <a href="{{ url_for('index') }}" class="btn btn-secondary">← トップへ</a>
+        </div>
+
+    </div>
+</body>
+</html>
